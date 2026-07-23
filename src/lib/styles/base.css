@@ -1,0 +1,78 @@
+/* metric-adjusted fallback so the Archivo Black swap is near-zero shift */
+@font-face {
+	font-family: 'Archivo Black Fallback';
+	src: local('Arial Bold'), local('Helvetica Bold');
+	size-adjust: 106%;
+	ascent-override: 82%;
+	descent-override: 20%;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	scrollbar-color: var(--ink) var(--paper);
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: var(--step-md);
+	line-height: 1.5;
+	background: var(--paper);
+	color: var(--ink);
+	overflow-x: clip;
+}
+
+/* lenis recommended styles */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	font-weight: 400; /* Archivo Black is a single heavy weight */
+	line-height: 0.92;
+	text-transform: lowercase;
+	letter-spacing: -0.015em;
+	overflow-wrap: normal;
+}
+
+a {
+	color: currentColor;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+
+::selection {
+	background: var(--red);
+	color: #fdfdfa;
+}
+
+:focus-visible {
+	outline: 2px solid var(--red);
+	outline-offset: 4px;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}

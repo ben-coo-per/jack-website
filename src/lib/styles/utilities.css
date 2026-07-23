@@ -1,0 +1,55 @@
+/* sparse dot lattice — recolors via --dot-color, follows section inversion */
+.dots {
+	background-image: radial-gradient(
+		var(--dot-color) var(--dot-size),
+		transparent calc(var(--dot-size) + 0.5px)
+	);
+	background-size: var(--dot-gap) var(--dot-gap);
+}
+
+.accent {
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-weight: 400;
+	color: var(--red);
+	text-transform: none;
+	letter-spacing: 0;
+	/* optical size compensation: Instrument Serif runs small next to Archivo Black */
+	font-size: 1.12em;
+	line-height: 0;
+}
+
+.kicker {
+	font-family: var(--font-body);
+	font-size: var(--step-xs);
+	font-weight: 600;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.full-bleed {
+	width: 100vw;
+	margin-inline: calc(50% - 50vw);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}

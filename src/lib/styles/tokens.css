@@ -1,0 +1,44 @@
+:root {
+	/* palette — strict three-color system */
+	--paper: #fdfdfa;
+	--ink: #0e0d0c;
+	--red: #d6001c;
+	--red-deep: #a80016;
+
+	/* type */
+	--font-display: 'Archivo Black', 'Archivo Black Fallback', system-ui, sans-serif;
+	--font-serif: 'Instrument Serif', Georgia, serif;
+	--font-body: 'Archivo', system-ui, sans-serif;
+
+	/* fluid type scale — viewport-locked so huge type never reflows */
+	--step-mega: clamp(5rem, 21vw, 26rem);
+	--step-xl: clamp(2.75rem, 8.5vw, 10rem);
+	--step-lg: clamp(2rem, 4.5vw, 4.5rem);
+	--step-md: clamp(1.125rem, 1.6vw, 1.375rem);
+	--step-sm: clamp(0.8125rem, 1vw, 0.9375rem);
+	--step-xs: clamp(0.6875rem, 0.85vw, 0.8125rem);
+
+	/* layout */
+	--space-section: clamp(6rem, 14vh, 12rem);
+	--gutter: clamp(1.25rem, 4vw, 4rem);
+	--frame-inset: clamp(0.75rem, 2vw, 2rem);
+
+	/* card geometry — bridge ratio */
+	--card-w: clamp(170px, 22vw, 270px);
+	--card-ratio: 2.5 / 3.5;
+	--card-radius: calc(var(--card-w) * 0.055);
+
+	/* dot pattern */
+	--dot-color: color-mix(in srgb, var(--ink) 14%, transparent);
+	--dot-size: 1.5px;
+	--dot-gap: 28px;
+}
+
+/* inverted (black) sections — everything downstream follows the vars */
+.section--inverse {
+	--paper: #0e0d0c;
+	--ink: #fdfdfa;
+	--dot-color: rgb(255 255 255 / 0.09);
+	background: var(--paper);
+	color: var(--ink);
+}
